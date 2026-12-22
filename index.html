@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Autoevaluación NIS2</title><style>
+:root{color-scheme:light;--bg:#f3f6f8;--card:#fff;--ink:#14232e;--soft:#51646f;--line:#d5e0e6;--acc:#075e73;--on:#fff;--tint:#e2f1f4;--Alta:#b3261e;--Media:#8a5a00;--Baja:#1d6b3a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1a22;--card:#162731;--ink:#e6f0f4;--soft:#a5bac4;--line:#2f4854;--acc:#6fd0e0;--on:#06222a;--tint:#1d3a45;--Alta:#ff9a91;--Media:#f0c060;--Baja:#80d8a0}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header,main{max-width:800px;margin:auto;padding:0 16px}header{padding-top:28px}h1{margin:0;font-size:1.8rem}h2{font-size:1.3rem;margin:0 0 4px}
+p{margin:6px 0}.ayuda{color:var(--soft);font-size:.9rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:20px 0}
+nav button{background:none;border:0;border-top:5px solid var(--line);color:var(--soft);padding:8px 0;text-align:left;font:inherit;font-size:.9rem;cursor:pointer}
+nav button[aria-current]{border-color:var(--acc);color:var(--ink);font-weight:700}
+.paso,.medida,.bloque{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:14px}
+label{display:block;margin-top:14px;font-weight:600}
+input,select{display:block;width:100%;margin-top:5px;padding:10px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;padding:0}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.ops label{display:flex;gap:8px;margin:0;font-weight:400;border:1px solid var(--line);border-radius:6px;padding:10px;cursor:pointer;font-size:.92rem}
+.ops label:has(:checked){background:var(--tint);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.ops input{width:auto;margin:3px 0 0;display:inline}
+.accion{background:var(--acc);color:var(--on);border:0;border-radius:6px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;margin:12px 8px 0 0}
+.sec{background:none;color:var(--acc);border:1px solid var(--acc)}
+:focus-visible{outline:3px solid var(--Media);outline-offset:2px}
+.big{font-size:1.25rem;font-weight:700}
+.plan{border-left:6px solid;padding:8px 14px;margin:12px 0;break-inside:avoid}
+.Alta{border-color:var(--Alta)}.Media{border-color:var(--Media)}.Baja,.Mantener{border-color:var(--Baja)}
+progress{width:100%;height:14px;accent-color:var(--acc)}
+[hidden]{display:none!important}
+@media print{:root{color-scheme:light;--bg:#fff;--card:#fff;--ink:#000;--soft:#333;--line:#999;--Alta:#b3261e;--Media:#8a5a00;--Baja:#1d6b3a}nav,.accion,header p{display:none}}
+</style></head><body>
+<header><h1>Autoevaluación NIS2</h1><p class="ayuda">Diagnóstico orientativo de la Directiva (UE) 2022/2555. No certifica el cumplimiento. Los datos no se guardan ni se envían.</p>
+<button class="accion sec" id="demo">Ver ejemplo: distribuidora alimentaria</button></header>
+<main><nav aria-label="Pasos"><button>1. Empresa</button><button>2. Medidas</button><button>3. Incidente</button><button>4. Informe</button></nav>
+<section class="paso"><h2>Tu empresa</h2><label>Nombre (opcional)<input id="nom"></label>
+<label>Actividad principal<select id="sector"><optgroup label="Sectores de alta criticidad (Anexo I)"><option value="I">Energía (electricidad, gas, petróleo, hidrógeno, calefacción)</option><option value="I">Transporte (aéreo, ferrocarril, marítimo, carretera)</option><option value="I">Banca o mercados financieros</option><option value="I">Sanidad (hospitales, laboratorios, fármacos)</option><option value="I">Agua potable o aguas residuales</option><option value="I">Nube, centros de datos u otra infraestructura digital</option><option value="I">Gestión de servicios informáticos para otras empresas</option><option value="I">Espacio</option></optgroup><optgroup label="Otros sectores críticos (Anexo II)"><option value="II" id=food>Alimentación (producción industrial, transformación o venta al por mayor)</option><option value="II">Mensajería y servicios postales</option><option value="II">Gestión de residuos</option><option value="II">Productos químicos</option><option value="II">Fabricación (material sanitario, electrónica, maquinaria, vehículos)</option><option value="II">Mercado online, buscador o red social</option><option value="II">Investigación</option></optgroup><optgroup label="Casos especiales"><option value="S">DNS, registro de dominios, servicios de confianza o telecomunicaciones</option><option value="S">Administración pública</option></optgroup><option value="N">Otra actividad (por ejemplo, comercio minorista, hostelería o consultoría no informática)</option></select></label>
+<label>Número de empleados (media anual)<input id="emp" type="number" min="0"></label>
+<label>Ventas anuales sin IVA (millones de €)<input id="vol" type="number" min="0" step="0.1"></label>
+<label>Total del activo en el balance (millones de €)<input id="bal" type="number" min="0" step="0.1"></label>
+<p class="ayuda">Usa el último ejercicio cerrado. Si la empresa forma parte de un grupo, consulta a la asesoría.</p>
+<button class="accion" data-ir="1">Continuar a las medidas</button></section>
+<section class="paso" hidden><h2>Medidas de seguridad</h2><p class="ayuda">Elige la frase que mejor describa la situación. Si dudas entre dos, marca la más baja.</p><div id="tb"></div><button class="accion" data-ir="2">Continuar al incidente</button></section>
+<section class="paso" hidden><h2>Simular un incidente</h2><p class="ayuda">Paso opcional. Sirve para incidentes significativos.</p>
+<label>Cuándo se tuvo constancia<input id="det" type="datetime-local"></label>
+<label>Cuándo se envió la notificación de 72 h (si ya se envió)<input id="not" type="datetime-local"></label>
+<button class="accion" data-ir="3">Ver informe</button></section>
+<section class="paso" hidden><h2 id="tit">Informe</h2><p class="ayuda" id="fecha"></p>
+<h2>Clasificación</h2><p class="big" id="r1"></p>
+<h2>Nivel de madurez</h2><p id="r2"></p><progress id="pg" max="30" value="0" aria-label="Madurez"></progress>
+<h2>Plan de acción</h2><div id="plan"></div>
+<h2>Plazos del incidente</h2><div id="r3"></div>
+<button class="accion" onclick="print()">Guardar informe en PDF</button></section></main>
+<script>
+const $ = id => document.getElementById(id);
+const M = [
+ ["Análisis de riesgos y políticas","Política aprobada y registro de riesgos",true,0],
+ ["Gestión de incidentes","Procedimiento y registro de incidentes",true,1],
+ ["Continuidad y copias","Plan de continuidad y pruebas de restauración",true,1],
+ ["Cadena de suministro","Contratos y evaluación de proveedores",true,0],
+ ["Adquisición, desarrollo y vulnerabilidades","Registro de parches y vulnerabilidades",false,1],
+ ["Evaluación de la eficacia","Informes de auditoría",false,0],
+ ["Ciberhigiene y formación","Registro de asistencia",false,1],
+ ["Criptografía","Política y configuración de cifrado",false,1],
+ ["Personal, accesos y activos","Inventario y revisión de permisos",true,1],
+ ["MFA y comunicaciones seguras","Configuración y registros de acceso",true,0]
+];
+const Q = [["¿Sabe la empresa qué riesgos informáticos tiene y qué normas seguir?", ["No se han analizado", "Se han comentado, pero no hay nada completo por escrito", "Hay análisis de riesgos y política aprobada", "Además, se revisan al menos una vez al año"]], ["Si hay un ataque, ¿se sabe qué hacer y a quién avisar?", ["No, se improvisaría", "Algunas personas lo saben, pero no está escrito", "Hay un procedimiento escrito con responsables", "Además, se ha ensayado con un simulacro"]], ["Si se pierden los sistemas, ¿se puede seguir trabajando y recuperar los datos?", ["No hay copias de seguridad", "Hay copias, pero sin plan o en la misma red", "Hay copias aisladas y un plan de recuperación", "Además, se ha probado a restaurarlas"]], ["¿Se controla la seguridad de los proveedores con acceso a sistemas o datos?", ["No se controla", "Solo con algunos o de palabra", "Los contratos incluyen requisitos de seguridad", "Además, se revisa que los cumplan"]], ["Al comprar o desarrollar programas, ¿se cuida la seguridad y se actualizan?", ["No se actualizan", "Se actualizan de vez en cuando", "Hay plazos y responsables para actualizar", "Además, se revisa que todo esté al día"]], ["¿Se comprueba que las medidas de seguridad funcionan?", ["Nunca", "Alguna revisión suelta", "Hay revisiones planificadas", "Además, hay auditorías y se corrigen los fallos"]], ["¿Recibe la plantilla formación y sigue hábitos básicos de seguridad?", ["Nada", "Algún aviso o charla puntual", "Formación periódica para toda la plantilla", "Además, se comprueba con pruebas, como correos falsos"]], ["¿Se cifra la información sensible (portátiles, copias, envíos)?", ["No", "Solo en algunos casos", "Hay una norma y se aplica", "Además, se verifica y se controlan las claves"]], ["¿Se sabe qué equipos hay y quién accede a cada cosa?", ["No hay control y se comparten cuentas", "Hay listas incompletas", "Inventario y cuentas individuales; se retiran al irse alguien", "Además, se revisan los permisos periódicamente"]], ["¿Para entrar a distancia se pide algo más que la contraseña, como un código en el móvil?", ["No, solo contraseña", "Solo en algunos accesos", "En todos los accesos remotos y cuentas importantes", "Además, se comprueba y se protegen las comunicaciones internas y de emergencia"]]];
+const paso = [
+ "Hacer un análisis de riesgos y que la dirección apruebe la política de seguridad.",
+ "Escribir el procedimiento de incidentes, con responsables y contactos, y ensayarlo.",
+ "Separar una copia de la red, definir el plan de recuperación y probar la restauración.",
+ "Listar los proveedores con acceso y añadir requisitos de seguridad a sus contratos.",
+ "Fijar plazos y responsables para actualizar y corregir vulnerabilidades.",
+ "Planificar revisiones y una auditoría, y hacer seguimiento de los fallos.",
+ "Programar formación periódica para toda la plantilla y la dirección.",
+ "Definir qué información se cifra y cómo se guardan las claves.",
+ "Completar el inventario, eliminar cuentas compartidas y revisar permisos.",
+ "Activar el doble factor, empezando por accesos remotos y administradores."
+];
+M.forEach((m, i) => {
+  const [pregunta, niveles] = Q[i];
+  const op = (v, t) => `<label><input type="radio" name="n${i}" value="${v}"><span>${t}</span></label>`;
+  $("tb").insertAdjacentHTML("beforeend", `<div class="medida"><fieldset><legend>${pregunta}</legend>
+    <p class="ayuda">${i + 1} de ${M.length}: ${m[0]}</p>
+    <div class="ops">${niveles.map((t, n) => op(n, t)).join("")}${op("", "No lo sé")}</div></fieldset></div>`);
+});
+const nivel = i => document.querySelector(`[name=n${i}]:checked`)?.value ?? "";
+
+function clasificar() {
+  const s = $("sector").value;
+  if (s === "N") return "En principio fuera del ámbito, salvo designación expresa. Los clientes pueden exigir medidas por contrato.";
+  if (s === "S") return "Caso especial: puede aplicarse con cualquier tamaño. Revisar los artículos 2 y 3.";
+  if (["emp","vol","bal"].some(id => $(id).value === "" || +$(id).value < 0)) return "Sin clasificar: completa los datos de tamaño en el paso 1.";
+  const e = +$("emp").value, v = +$("vol").value, b = +$("bal").value;
+  if (!(e >= 50 || (v > 10 && b > 10))) return "En principio fuera del ámbito por tamaño. Revisar las excepciones del artículo 2.";
+  if (s === "I" && (e >= 250 || (v > 50 && b > 43))) return "Entidad esencial. Supervisión ex ante y ex post. Multa máxima de al menos 10 M€ o el 2 % de la facturación mundial (la cifra mayor).";
+  return "Entidad importante. Supervisión ex post. Multa máxima de al menos 7 M€ o el 1,4 % de la facturación mundial (la cifra mayor).";
+}
+const fmt = d => d.toLocaleString("es-ES", {dateStyle: "long", timeStyle: "short"});
+function unMesDespues(d) {
+  const r = new Date(d);
+  r.setDate(1); r.setMonth(r.getMonth() + 1);
+  r.setDate(Math.min(d.getDate(), new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate()));
+  return r;
+}
+function plazos() {
+  if (!$("det").value) return "<p>No se ha simulado ningún incidente.</p>";
+  const d = new Date($("det").value), h = 3600000;
+  const n = new Date(+d + 72 * h), env = $("not").value ? new Date($("not").value) : null;
+  if (env && env < d) return "<p>Revisa las fechas: la notificación no puede ser anterior a la constancia.</p>";
+  return `<p>Alerta temprana: antes del ${fmt(new Date(+d + 24 * h))}</p><p>Notificación: antes del ${fmt(n)}</p>
+    <p>Informe final: hasta el ${fmt(unMesDespues(env || n))}${env ? "" : " (si se apuran las 72 h)"}</p>`;
+}
+function informe() {
+  const orden = {Alta: 0, Media: 1, Baja: 2, Mantener: 3};
+  let total = 0, hechas = 0; const filas = [], dudas = [];
+  M.forEach((m, i) => {
+    if (nivel(i) === "") return dudas.push(m[0]);
+    const v = +nivel(i), p = v === 3 ? "Mantener" : v === 2 ? "Baja" : m[2] ? "Alta" : "Media";
+    total += v; hechas++;
+    const accion = v === 3 ? "Mantener las revisiones y guardar las pruebas." : v === 2 ? "Comprobar que funciona y dejar constancia con fecha." : paso[i];
+    filas.push({p, html: `<div class="plan ${p}"><strong>${m[0]}</strong><p>Prioridad: ${p}. Nivel ${v} de 3.</p><p>Siguiente paso: ${accion}</p><p class="ayuda">Prueba necesaria: ${m[1]}.</p></div>`});
+  });
+  filas.sort((a, b) => orden[a.p] - orden[b.p]);
+  $("tit").textContent = "Informe" + ($("nom").value ? " de " + $("nom").value : "");
+  $("fecha").textContent = "Generado el " + fmt(new Date()) + ". Resultado orientativo.";
+  $("r1").textContent = clasificar();
+  $("r2").textContent = `${total} de 30 puntos, con ${hechas} de 10 medidas evaluadas.`;
+  $("pg").value = total;
+  $("plan").innerHTML = filas.map(f => f.html).join("") + (dudas.length ? `<p>Pendiente de evaluar: ${dudas.join("; ")}.</p>` : "");
+  $("r3").innerHTML = plazos();
+}
+const secciones = document.querySelectorAll(".paso"), tabs = document.querySelectorAll("nav button");
+function ir(n) {
+  if (n === 3) informe();
+  secciones.forEach((s, i) => s.hidden = i !== n);
+  tabs.forEach((t, i) => i === n ? t.setAttribute("aria-current", "step") : t.removeAttribute("aria-current"));
+  scrollTo(0, 0);
+}
+tabs.forEach((t, i) => t.onclick = () => ir(i));
+document.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => ir(+b.dataset.ir));
+addEventListener("beforeprint", informe);
+$("demo").onclick = () => {
+  $("nom").value = "Distribuidora de ejemplo";
+  $("food").selected = true; $("emp").value = 120; $("vol").value = 35; $("bal").value = 20;
+  M.forEach((m, i) => document.querySelector(`[name=n${i}][value="${m[3]}"]`).checked = true);
+  $("det").value = "2027-01-11T06:00"; $("not").value = "";
+  ir(3);
+};
+ir(0);
+</script></body></html>
